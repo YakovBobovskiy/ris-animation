@@ -199,7 +199,7 @@ def audio_timeline(work):
         sound.setparams((1,2,RATE,0,'NONE','not compressed'))
         for key,*_,speech in DATA:
             for i,text in enumerate(speech):
-                src=ROOT/'voice-google'/f'{key}-{i}.mp3'
+                src=ROOT/'voice-dmitri'/f'{key}-{i}.mp3'
                 if not src.is_file(): raise FileNotFoundError(src)
                 raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(src),'-f','s16le','-ac','1','-ar',str(RATE),'-'])
                 lead,tail=(RATE//5,RATE*2//5) if i==0 else (RATE//12,RATE//2)
