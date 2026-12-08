@@ -226,7 +226,7 @@ def make_movie(output,preview):
             return
         cues=audio_timeline(work)
         total=sum(c[0] for c in cues)
-        proc=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',str(work/'full.wav'),'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','112k','-af','loudnorm=I=-17:TP=-1.5:LRA=10','-movflags','+faststart',str(output/'ris.mp4')],stdin=subprocess.PIPE)
+        proc=subprocess.Popen(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',str(work/'full.wav'),'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','112k','-af','rubberband=tempo=1:pitch=0.841:formant=shifted:pitchq=quality,highpass=f=58,equalizer=f=145:t=q:w=0.9:g=2.2,equalizer=f=355:t=q:w=1.15:g=-1.7,equalizer=f=2480:t=q:w=1.1:g=1.2,acompressor=threshold=0.14:ratio=2.2:attack=18:release=145,loudnorm=I=-17:TP=-1.5:LRA=9,apad','-ar','48000','-shortest','-movflags','+faststart',str(output/'ris.mp4')],stdin=subprocess.PIPE)
         seen=0
         vtt=['WEBVTT','']
         try:
